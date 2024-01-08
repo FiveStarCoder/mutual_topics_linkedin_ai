@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block body %}
+<style>
+  #loading{
+    padding-left:2%;
+    width: 100%;
+    align-items: center;
+  }
+</style>
+<h1>Welcome to Mutual Topic AI Service</h1>
+
+<div id="loading"></div>
+
+{% with messages = get_flashed_messages() %}  
+{% if messages %}  
+      {% for message in messages %}  
+           <p>{{ message }}</p>  
+      {% endfor %}  
+
+{% endif %}  
+{% endwith %}  
+
+<div id="main_div" style="margin: 100px;">
+    <form id = "myForm" action="/mutualtopicai" method="POST" enctype="multipart/form-data">
+      <!-- <div class="mb-3">
+        <label for="cookies_upload_control" class="form-label">Cookies File</label>
+        <input type="file" class="form-control" id="cookies_upload_control" placeholder="my_cookies.txt" accept=".txt" name="cookies">
+      </div> -->
+
+      <div class="mb-3">
+        <label for="profile_1" class="form-label">Linkedin Data: Profile 1</label>
+        <!-- <input type="text" class="form-control" id="profile_1" placeholder="https://www.linkedin.com/in/xxx/" name="profile_1"> -->
+        <br>
+        {% if profile_1 is none %}
+        <textarea name="profile_1" id="profile_1" cols="50" rows="10"></textarea>
+        {% else %}
+        <textarea name="profile_1" id="profile_1" cols="50" rows="10">{{profile_1}}</textarea>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label for="profile_2" class="form-label">Linkedin Data: Profile 2</label>
+        <!-- <input type="text" class="form-control" id="profile_2" placeholder="https://www.linkedin.com/in/xyz/" name="profile_2"> -->
+        <br>
+        {% if profile_2 is none %}
+        <textarea name="profile_2" id="profile_2" cols="50" rows="10"></textarea>
+        
+        {% else %}
+        <textarea name="profile_2" id="profile_2" cols="50" rows="10">{{profile_2}}</textarea>
+        {% endif %}
+      </div>
+
+   
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary mb-3">Generate Topics</button>
+      </div>
+
+    </form>
+</div>    
+
+{% if response is not none %}
+
+<div id="common_topics">
+  <h1>Common Topics</h1>
+
+  {% for item  in response  %}
+  
+  <div class="list-group">
+    <a href="##" class="list-group-item list-group-item-action flex-column align-items-start">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">Topic: {{item['common_topic']}}</h5>
+      </div>
+      <p class="mb-1">{{item['description']}}</p>
+    </a>
+  
+  </div>
+  {% endfor %}
+
+</div>
+{% endif %}
+
+
+  <!-- JQuery-->
+ <!-- Add your scripts here (including jQuery and Bootstrap scripts) -->
+ <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+ <script>
+
+     $(document).ready(function() {
+      // Show the loader when the form is submitted
+      $('#myForm').submit(function() {
+        // Change the contents of the loading message
+        $('#loading').html('<p>Loading... </p>');
+
+      
+        // uploading message 
+
+      });
+
+  
+  });
+  </script>
+  
+{% endblock body %}
+
+
+
